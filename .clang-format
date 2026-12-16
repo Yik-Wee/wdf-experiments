@@ -1,5 +1,8 @@
 BasedOnStyle: LLVM
+ColumnLimit: 100
 BreakBeforeBraces: Attach
 PointerAlignment: Left
 IndentWidth: 4
-AllowShortFunctionsOnASingleLine: None
+AllowShortFunctionsOnASingleLine: Empty
+AccessModifierOffset: -4
+AlignTrailingComments: Never
