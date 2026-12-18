@@ -1,18 +1,19 @@
 #pragma once
 
 class WdfBaseNode {
-public:
+private:
     /** Upwards facing port resistance */
     double m_port_resistance;
 
+public:
     WdfBaseNode(double port_resistance) : m_port_resistance(port_resistance) {};
 
     virtual ~WdfBaseNode() = default;
 
-    /** Sets upwards facing port's incident wave */
+    /** Sets upwards facing port's incident wave. Must be called after `reflected()` */
     virtual void set_incident(double a) = 0;
 
-    /** Calculates upwards facing port's reflected wave */
+    /** Calculates upwards facing port's reflected wave. Must be called before `set_incident()` */
     virtual double reflected() = 0;
 
     /** Upwards facing port resistance */
