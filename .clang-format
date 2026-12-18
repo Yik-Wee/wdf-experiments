@@ -6,3 +6,4 @@ IndentWidth: 4
 AllowShortFunctionsOnASingleLine: Empty
 AccessModifierOffset: -4
 AlignTrailingComments: Never
+BreakTemplateDeclarations: Yes
