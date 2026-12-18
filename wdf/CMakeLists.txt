@@ -1,5 +1,5 @@
 add_library(
-    wdf STATIC src/base_node.cpp src/one_ports.cpp
+    wdf STATIC src/base_node.cpp src/one_ports.cpp src/adaptors.cpp
 )
 
 target_include_directories(
