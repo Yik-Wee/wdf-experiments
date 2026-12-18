@@ -10,10 +10,16 @@ public:
 
     virtual ~WdfBaseNode() = default;
 
-    /** Sets upwards facing port's incident wave. Must be called after `reflected()` */
+    /**
+     * Sets upwards facing port's incident wave. Must be called after `reflected()`.
+     * For one-port root nodes, this is the incident wave coming from below.
+     */
     virtual void set_incident(double a) = 0;
 
-    /** Calculates upwards facing port's reflected wave. Must be called before `set_incident()` */
+    /**
+     * Calculates upwards facing port's reflected wave. Must be called before `set_incident()`.
+     * For one-port root nodes, this is the reflected wave going downwards.
+     */
     virtual double reflected() = 0;
 
     /** Upwards facing port resistance */
