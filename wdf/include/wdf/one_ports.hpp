@@ -5,8 +5,8 @@
 class Resistor : public WdfBaseNode {
 public:
     Resistor(double resistance_ohms);
-    void set_incident(double a) override;
-    double reflected() override;
+    void propagate_incident(double a) override;
+    double calc_reflected() override;
 };
 
 class CapacitorBilinearTransform : public WdfBaseNode {
@@ -15,8 +15,8 @@ private:
 
 public:
     CapacitorBilinearTransform(double sample_rate, double capacitance);
-    void set_incident(double a) override;
-    double reflected() override;
+    void propagate_incident(double a) override;
+    double calc_reflected() override;
 };
 
 /**
@@ -26,18 +26,18 @@ public:
 class IdealVoltageSource : public WdfBaseNode {
 private:
     double m_emf = 0.0;
-    double m_a;
+    // double m_a = 0.0;
 
 public:
     IdealVoltageSource(double emf, WdfBaseNode& child_node);
     IdealVoltageSource(WdfBaseNode& child_node);
     /** Incident wave coming from below. Must be called before `reflected()` */
-    void set_incident(double a) override;
+    void propagate_incident(double a) override;
     /**
      * Reflected wave going downwards. Must be called after `set_incident()` since ideal voltage
      * source is non-adaptable
      */
-    double reflected() override;
+    double calc_reflected() override;
 
     void set_emf(double emf);
 };

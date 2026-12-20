@@ -15,7 +15,7 @@ private:
     WdfBaseNode& m_port_1_node;
     WdfBaseNode& m_port_2_node;
 
-    double m_a0 = 0.0;
+    // double m_a0 = 0.0;
     double m_a1 = 0.0, m_a2 = 0.0; // cached from reflected() call
 
     double m_b1 = 0.0;
@@ -27,11 +27,12 @@ public:
     /** Calculates port resistance of port 0 (upwards facing port), R0 */
     static double calc_r0(double r1, double r2);
 
+protected:
     /** Sets incident wave a0 of upwards facing port then calculates b1 and b2 */
-    void set_incident(double a0) override;
+    void propagate_incident(double a0) override;
 
     /** Calculates b0 */
-    double reflected() override;
+    double calc_reflected() override;
 };
 
 /**
@@ -47,7 +48,7 @@ private:
     WdfBaseNode& m_port_1_node;
     WdfBaseNode& m_port_2_node;
 
-    double m_a0 = 0.0;
+    // double m_a0 = 0.0;
     double m_a1 = 0.0, m_a2 = 0.0; // cached from reflected() call
 
     double m_b1 = 0.0;
@@ -59,9 +60,10 @@ public:
     /** Calculates port resistance of port 0 (upwards facing port), R0 */
     static double calc_r0(double r1, double r2);
 
+protected:
     /** Sets incident wave a0 of upwards facing port then calculates b1 and b2 */
-    void set_incident(double a0) override;
+    void propagate_incident(double a0) override;
 
     /** Calculates b0 */
-    double reflected() override;
+    double calc_reflected() override;
 };
