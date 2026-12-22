@@ -47,8 +47,11 @@ void Series3Port::propagate_incident(double a0) {
 
     m_a0 = a0;
 
-    m_b1 = -r1 * a0 + (r2 * m_a1 + r1 * m_a2) / (r1 + r2);
-    m_b2 = -r2 * a0 + (-r2 * m_a1 + r1 * m_a2) / (r1 + r2);
+    m_b1 = (r2 * m_a1 - r1 * m_a2 - r1 * a0) / (r1 + r2);
+    m_b2 = (-r2 * m_a1 + r1 * m_a2 - r2 * a0) / (r1 + r2);
+
+    m_port_1_node.update_incident(m_b1);
+    m_port_2_node.update_incident(m_b2);
 }
 
 double Series3Port::calc_reflected() {

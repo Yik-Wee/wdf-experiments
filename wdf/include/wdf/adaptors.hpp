@@ -38,8 +38,8 @@ protected:
 /**
  * For voltage waves,
  * b0 =                      - a1 +            - a2
- * b1 = -R1 a0 +  (R2/(R1+R2)) a1 + (R1/(R1+R2)) a2
- * b2 = -R2 a0 + (-R2/(R1+R2)) a1 + (R1/(R1+R2)) a2
+ * b1 = (-R1/(R1+R2)) a0 +  (R2/(R1+R2)) a1 + (-R1/(R1+R2)) a2
+ * b2 = (-R2/(R1+R2)) a0 + (-R2/(R1+R2)) a1 +  (R1/(R1+R2)) a2
  *
  * where R0 = R1 + R2
  */
